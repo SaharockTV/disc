@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Block 2: Left Panel (Servers) -->
+        <nav class="servers-nav">
+            <div class="server-icon home-icon"><i class="fab fa-discord"></i></div>
+            <div class="server-separator"></div>
+            <div class="server-icon active">S1</div>
+            <div class="server-icon">S2</div>
+            <div class="server-icon add-server">+</div>
+        </nav>
+
+        <!-- Block 2: Sidebar (Channels) -->
+        <aside class="channels-nav">
+            <div class="server-header">
+                <h3>Sahari Server <i class="fas fa-chevron-down"></i></h3>
+            </div>
+            <div class="channels-list">
+                <div class="channel-category">TEXT CHANNELS</div>
+                <div class="channel-item active"><i class="fas fa-hashtag"></i> general</div>
+                <div class="channel-item"><i class="fas fa-hashtag"></i> memes</div>
+                
+                <div class="channel-category">VOICE CHANNELS</div>
+                <div class="channel-item voice-channel" onclick="joinVoice('Lobby')">
+                    <i class="fas fa-volume-up"></i> Lobby
+                </div>
+                <div class="channel-item voice-channel" onclick="joinVoice('Gaming')">
+                    <i class="fas fa-volume-up"></i> Gaming
+                </div>
+            </div>
+            
+            <!-- User Area (Voice Controls) -->
+            <div class="user-area">
+                <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="User" class="user-avatar-small">
+                <div class="user-info">
+                    <div class="username" id="current-username">User</div>
+                    <div class="user-id">#1234</div>
+                </div>
+                <div class="user-controls">
+                    <button id="btn-mute" title="Mute Mic"><i class="fas fa-microphone"></i></button>
+                    <button id="btn-deafen" title="Deafen"><i class="fas fa-headphones"></i></button>
+                    <button title="Settings"><i class="fas fa-cog"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Block 2: Main Content (Chat) -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="header-left">
+                    <i class="fas fa-hashtag"></i>
+                    <h3>general</h3>
+                </div>
+            </header>
+
+            <div class="messages-container" id="messages-container">
+                <!-- Messages will appear here -->
+                <div class="welcome-message">
+                    <h1>Welcome to #general!</h1>
+                    <p>This is the start of the #general channel.</p>
+                </div>
+            </div>
+
+            <!-- Audio Elements Container (Hidden or Visualizer) -->
+            <div id="audio-grid" style="display:none;"></div>
+
+            <div class="chat-input-area">
+                <div class="typing-indicator" id="typing-indicator"></div>
+                <div class="input-wrapper">
+                    <button class="attach-btn"><i class="fas fa-plus-circle"></i></button>
+                    <input type="text" id="chat-input" placeholder="Message #general" autocomplete="off">
+                </div>
+            </div>
+        </main>
+
+        <!-- Block 2: Right Panel (Members) -->
+        <aside class="members-nav">
+            <div class="member-category">ONLINE — 1</div>
+            <div class="member-item">
+                <div class="member-avatar-wrapper">
+                    <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Member">
+                    <div class="status-dot online"></div>
+                </div>
+                <div class="member-name">Sahari Architect</div>
+            </div>
+            <div class="member-category">OFFLINE — 5</div>
+            <div class="member-item offline">
+                <div class="member-avatar-wrapper">
+                    <img src="https://cdn.discordapp.com/embed/avatars/1.png" alt="Member">
+                    <div class="status-dot offline"></div>
+                </div>
+                <div class="member-name">Bot User</div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="voice.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
